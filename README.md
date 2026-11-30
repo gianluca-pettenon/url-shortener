@@ -1,3 +1,10 @@
+# URL Shortener
+
+A distributed URL shortener designed around scalability and consistency.
+It demonstrates collision-free ID generation, distributed coordination, deterministic encoding, and cache-efficient redirects.
+
+![PREVIEW](./.github/assets/preview.jpeg)
+
 ## Flow
 
 **1. Create**
@@ -130,7 +137,3 @@ docker compose down -v
 make migrate
 make up
 ```
-
-## Preview
-
-![PREVIEW](./.github/assets/preview.jpeg)
