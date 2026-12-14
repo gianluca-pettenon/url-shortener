@@ -1,4 +1,4 @@
-FROM golang:1.27.4 AS builder
+FROM golang:1.27.5 AS builder
 
 WORKDIR /app
 COPY go.mod go.sum ./
@@ -6,7 +6,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o shortener ./cmd/shortener
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN apk add --no-cache ca-certificates
 WORKDIR /app
 COPY --from=builder /app/shortener .
